@@ -2,172 +2,191 @@
 
 class Program
 {
-	static void Main()
-	{
-		// Declare five string variables to store book titles. Initialize as empty strings.
-		string book1 = "";
-		string book2 = "";
-		string book3 = "";
-		string book4 = "";
-		string book5 = "";
+    static void Main()
+    {
+        // Book titles
+        string book1 = "";
+        string book2 = "";
+        string book3 = "";
+        string book4 = "";
+        string book5 = "";
 
-		// Main program header
-		Console.WriteLine("Simple Library Manager");
+        // Checked-out flags
+        bool checkedOut1 = false;
+        bool checkedOut2 = false;
+        bool checkedOut3 = false;
+        bool checkedOut4 = false;
+        bool checkedOut5 = false;
 
-		// Main loop: continuously prompt the user for actions until "exit" is entered.
-		while (true)
-		{
-			Console.WriteLine("\nChoose an action: add, remove, display, exit");
-			Console.Write("> ");
-			string input = Console.ReadLine();
-			if (input == null)
-			{
-				// Defensive check: if ReadLine returns null, restart prompt
-				continue;
-			}
+        // Borrow tracking (limit = 3)
+        int borrowedCount = 0;
 
-			string action = input.Trim().ToLower();
+        Console.WriteLine("Enhanced Library Manager");
 
-			// Exit command
-			if (action == "exit")
-			{
-				Console.WriteLine("Exiting program.");
-				break;
-			}
+        while (true)
+        {
+            Console.WriteLine("\nChoose: add, remove, display, search, borrow, return, exit");
+            Console.Write("> ");
+            string input = Console.ReadLine()?.Trim().ToLower();
 
-			// ADD a book
-			else if (action == "add")
-			{
-				// Only allow adding if at least one book variable is empty
-				if (book1 == "" || book2 == "" || book3 == "" || book4 == "" || book5 == "")
-				{
-					Console.WriteLine("Enter book title to add:");
-					string title = Console.ReadLine();
-					if (title == null)
-					{
-						Console.WriteLine("Invalid input. Title not added.");
-						continue;
-					}
-					title = title.Trim();
-					if (title == "")
-					{
-						Console.WriteLine("Title cannot be empty.");
-						continue;
-					}
+            if (input == "exit")
+            {
+                Console.WriteLine("Exiting program.");
+                break;
+            }
 
-					// Store in the first available empty variable
-					if (book1 == "")
-					{
-						book1 = title;
-						Console.WriteLine($"Added \"{title}\".");
-					}
-					else if (book2 == "")
-					{
-						book2 = title;
-						Console.WriteLine($"Added \"{title}\".");
-					}
-					else if (book3 == "")
-					{
-						book3 = title;
-						Console.WriteLine($"Added \"{title}\".");
-					}
-					else if (book4 == "")
-					{
-						book4 = title;
-						Console.WriteLine($"Added \"{title}\".");
-					}
-					else // book5 must be empty here
-					{
-						book5 = title;
-						Console.WriteLine($"Added \"{title}\".");
-					}
-				}
-				else
-				{
-					Console.WriteLine("Library is full. Cannot add more books.");
-				}
-			}
+            // ADD BOOK
+            else if (input == "add")
+            {
+                if (book1 == "" || book2 == "" || book3 == "" || book4 == "" || book5 == "")
+                {
+                    Console.WriteLine("Enter book title:");
+                    string title = Console.ReadLine()?.Trim();
+                    if (string.IsNullOrEmpty(title))
+                    {
+                        Console.WriteLine("Invalid title.");
+                        continue;
+                    }
 
-			// REMOVE a book
-			else if (action == "remove")
-			{
-				// Only allow removing if at least one book exists
-				if (book1 == "" && book2 == "" && book3 == "" && book4 == "" && book5 == "")
-				{
-					Console.WriteLine("Library is empty. Nothing to remove.");
-					continue;
-				}
+                    if (book1 == "") book1 = title;
+                    else if (book2 == "") book2 = title;
+                    else if (book3 == "") book3 = title;
+                    else if (book4 == "") book4 = title;
+                    else book5 = title;
 
-				Console.WriteLine("Enter the title of the book to remove:");
-				string title = Console.ReadLine();
-				if (title == null)
-				{
-					Console.WriteLine("Invalid input.");
-					continue;
-				}
-				title = title.Trim();
-				if (title == "")
-				{
-					Console.WriteLine("Title cannot be empty.");
-					continue;
-				}
+                    Console.WriteLine($"Added \"{title}\".");
+                }
+                else
+                {
+                    Console.WriteLine("Library is full.");
+                }
+            }
 
-				// Search for a match (case-insensitive). If found, clear that variable.
-				if (string.Equals(book1, title, StringComparison.OrdinalIgnoreCase))
-				{
-					book1 = "";
-					Console.WriteLine($"Removed \"{title}\".");
-				}
-				else if (string.Equals(book2, title, StringComparison.OrdinalIgnoreCase))
-				{
-					book2 = "";
-					Console.WriteLine($"Removed \"{title}\".");
-				}
-				else if (string.Equals(book3, title, StringComparison.OrdinalIgnoreCase))
-				{
-					book3 = "";
-					Console.WriteLine($"Removed \"{title}\".");
-				}
-				else if (string.Equals(book4, title, StringComparison.OrdinalIgnoreCase))
-				{
-					book4 = "";
-					Console.WriteLine($"Removed \"{title}\".");
-				}
-				else if (string.Equals(book5, title, StringComparison.OrdinalIgnoreCase))
-				{
-					book5 = "";
-					Console.WriteLine($"Removed \"{title}\".");
-				}
-				else
-				{
-					Console.WriteLine("Book not found in the library.");
-				}
-			}
+            // SEARCH FEATURE (5 pts requirement)
+            else if (input == "search")
+            {
+                Console.WriteLine("Enter book title to search:");
+                string title = Console.ReadLine()?.Trim();
 
-			// DISPLAY books
-			else if (action == "display")
-			{
-				// Print only the non-empty book variables
-				if (book1 == "" && book2 == "" && book3 == "" && book4 == "" && book5 == "")
-				{
-					Console.WriteLine("Library is empty.");
-				}
-				else
-				{
-					Console.WriteLine("Books in library:");
-					if (book1 != "") Console.WriteLine("- " + book1);
-					if (book2 != "") Console.WriteLine("- " + book2);
-					if (book3 != "") Console.WriteLine("- " + book3);
-					if (book4 != "") Console.WriteLine("- " + book4);
-					if (book5 != "") Console.WriteLine("- " + book5);
-				}
-			}
+                if (string.Equals(book1, title, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(book2, title, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(book3, title, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(book4, title, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(book5, title, StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine("Book is available in the library.");
+                }
+                else
+                {
+                    Console.WriteLine("Book is NOT in the collection.");
+                }
+            }
 
-			// Handle invalid commands
-			else
-			{
-				Console.WriteLine("Invalid command. Please enter: add, remove, display, or exit.");
-			}
-		}
-	}
+            // BORROW BOOK (Borrow limit + check-out flag)
+            else if (input == "borrow")
+            {
+                if (borrowedCount >= 3)
+                {
+                    Console.WriteLine("Borrowing limit reached (3 books max).");
+                    continue;
+                }
+
+                Console.WriteLine("Enter book title to borrow:");
+                string title = Console.ReadLine()?.Trim();
+
+                if (string.Equals(book1, title, StringComparison.OrdinalIgnoreCase) && !checkedOut1)
+                {
+                    checkedOut1 = true;
+                    borrowedCount++;
+                    Console.WriteLine("Book borrowed.");
+                }
+                else if (string.Equals(book2, title, StringComparison.OrdinalIgnoreCase) && !checkedOut2)
+                {
+                    checkedOut2 = true;
+                    borrowedCount++;
+                    Console.WriteLine("Book borrowed.");
+                }
+                else if (string.Equals(book3, title, StringComparison.OrdinalIgnoreCase) && !checkedOut3)
+                {
+                    checkedOut3 = true;
+                    borrowedCount++;
+                    Console.WriteLine("Book borrowed.");
+                }
+                else if (string.Equals(book4, title, StringComparison.OrdinalIgnoreCase) && !checkedOut4)
+                {
+                    checkedOut4 = true;
+                    borrowedCount++;
+                    Console.WriteLine("Book borrowed.");
+                }
+                else if (string.Equals(book5, title, StringComparison.OrdinalIgnoreCase) && !checkedOut5)
+                {
+                    checkedOut5 = true;
+                    borrowedCount++;
+                    Console.WriteLine("Book borrowed.");
+                }
+                else
+                {
+                    Console.WriteLine("Book unavailable or already checked out.");
+                }
+            }
+
+            // RETURN BOOK (remove checked-out flag)
+            else if (input == "return")
+            {
+                Console.WriteLine("Enter book title to return:");
+                string title = Console.ReadLine()?.Trim();
+
+                if (string.Equals(book1, title, StringComparison.OrdinalIgnoreCase) && checkedOut1)
+                {
+                    checkedOut1 = false;
+                    borrowedCount--;
+                    Console.WriteLine("Book returned.");
+                }
+                else if (string.Equals(book2, title, StringComparison.OrdinalIgnoreCase) && checkedOut2)
+                {
+                    checkedOut2 = false;
+                    borrowedCount--;
+                    Console.WriteLine("Book returned.");
+                }
+                else if (string.Equals(book3, title, StringComparison.OrdinalIgnoreCase) && checkedOut3)
+                {
+                    checkedOut3 = false;
+                    borrowedCount--;
+                    Console.WriteLine("Book returned.");
+                }
+                else if (string.Equals(book4, title, StringComparison.OrdinalIgnoreCase) && checkedOut4)
+                {
+                    checkedOut4 = false;
+                    borrowedCount--;
+                    Console.WriteLine("Book returned.");
+                }
+                else if (string.Equals(book5, title, StringComparison.OrdinalIgnoreCase) && checkedOut5)
+                {
+                    checkedOut5 = false;
+                    borrowedCount--;
+                    Console.WriteLine("Book returned.");
+                }
+                else
+                {
+                    Console.WriteLine("Book was not checked out.");
+                }
+            }
+
+            // DISPLAY BOOKS
+            else if (input == "display")
+            {
+                Console.WriteLine("Books in library:");
+                if (book1 != "") Console.WriteLine($"- {book1} {(checkedOut1 ? "(Checked Out)" : "")}");
+                if (book2 != "") Console.WriteLine($"- {book2} {(checkedOut2 ? "(Checked Out)" : "")}");
+                if (book3 != "") Console.WriteLine($"- {book3} {(checkedOut3 ? "(Checked Out)" : "")}");
+                if (book4 != "") Console.WriteLine($"- {book4} {(checkedOut4 ? "(Checked Out)" : "")}");
+                if (book5 != "") Console.WriteLine($"- {book5} {(checkedOut5 ? "(Checked Out)" : "")}");
+            }
+
+            else
+            {
+                Console.WriteLine("Invalid command.");
+            }
+        }
+    }
 }
